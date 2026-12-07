@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using System.Reflection;
 
 namespace Rysy.Extensions;
 
@@ -74,6 +75,17 @@ public static class MiscExtensions {
     public static void DisposeIfDisposable(this object x) {
         if (x is IDisposable d)
             d.Dispose();
+    }
+
+    // https://stackoverflow.com/a/49636353
+    // specifically for anonymous types used in lonn-style declarations
+    // `GetProperties` returns them in metadata token order, which need not match declaration order
+    public static IEnumerable<PropertyInfo> GetPropertiesInDeclOrder(this Type type) {
+        var ctor = type.GetConstructors().Single();
+        var parameters = ctor.GetParameters().OrderBy(p => p.Position);
+        foreach (var p in parameters) {
+            yield return type.GetProperty(p.Name!)!;
+        }
     }
 }
 

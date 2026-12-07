@@ -270,7 +270,7 @@ public sealed class FieldList : Dictionary<string, Field> {
     /// </summary>
     /// <param name="lonnStyleDecl">The object to use to create fields</param>
     public FieldList(object lonnStyleDecl) {
-        var props = lonnStyleDecl.GetType().GetProperties();
+        var props = lonnStyleDecl.GetType().GetPropertiesInDeclOrder();
         var order = new List<string>();
 
         foreach (var prop in props) {
